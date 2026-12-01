@@ -35,15 +35,22 @@
       }
     ]
   },
+  "enabledPlugins": {
+    "oh-my-claudecode@omc": true,
+    "chrome-devtools-mcp@chrome-devtools-plugins": true
+  },
   "extraKnownMarketplaces": {
     "omc": {
       "source": {
         "source": "github",
         "repo": "Yeachan-Heo/oh-my-claudecode"
       }
+    },
+    "chrome-devtools-plugins": {
+      "source": {
+        "source": "github",
+        "repo": "ChromeDevTools/chrome-devtools-mcp"
+      }
     }
-  },
-  "enabledPlugins": {
-    "oh-my-claudecode@omc": true
   }
 }
