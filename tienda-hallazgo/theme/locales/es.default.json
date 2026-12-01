@@ -1,0 +1,109 @@
+{
+  "general": {
+    "skip_to_content": "Saltar al contenido",
+    "page": "Página {{ page }}",
+    "pagination": "Paginación",
+    "error": "Algo salió mal. Inténtalo de nuevo."
+  },
+  "header": {
+    "menu": "Menú",
+    "close_menu": "Cerrar menú",
+    "main_nav": "Navegación principal",
+    "search": "Buscar",
+    "search_placeholder": "Buscar productos",
+    "search_button": "Buscar",
+    "account": "Mi cuenta",
+    "cart": "Carrito"
+  },
+  "footer": { "payment": "Métodos de pago" },
+  "onboarding": { "product_title": "Nombre del producto" },
+  "collections": {
+    "see_all": "Ver todas las categorías",
+    "see_collection": "Ver toda la colección {{ title }}",
+    "all_title": "Todas las categorías",
+    "products_count": { "one": "{{ count }} producto", "other": "{{ count }} productos" },
+    "sort_by": "Ordenar por",
+    "apply": "Aplicar filtros",
+    "from": "Desde",
+    "to": "Hasta",
+    "remove_filter": "Quitar filtro",
+    "clear_all": "Quitar todos los filtros",
+    "empty": "No hay productos con estos filtros"
+  },
+  "products": {
+    "add_to_cart": "Añadir al carrito",
+    "sold_out": "Agotado",
+    "unavailable": "No disponible",
+    "from": "Desde",
+    "regular_price": "Precio normal",
+    "taxes_included": "Impuestos incluidos. El envío se calcula en el checkout.",
+    "quantity": "Cantidad",
+    "qty_minus": "Quitar uno",
+    "qty_plus": "Añadir uno",
+    "show_image": "Ver imagen {{ n }}",
+    "delivery_title": "Llega entre el",
+    "delivery_days": "{{ min }} y {{ max }} días hábiles",
+    "delivery_note": "Fecha estimada si pides hoy. Recibes el número de seguimiento por correo.",
+    "trust_secure": "Pago cifrado",
+    "trust_returns": "{{ days }} días para devolver",
+    "trust_tracking": "Envío con seguimiento",
+    "description": "Descripción",
+    "shipping_heading": "Envío",
+    "shipping_text": "<p>Preparamos tu pedido en 1 a 3 días hábiles y llega en {{ min }} a {{ max }} días hábiles. Te enviamos el número de seguimiento por correo cuando sale. Si compras varios productos pueden llegar en paquetes separados.</p>",
+    "returns_heading": "Devoluciones",
+    "returns_text": "<p>Tienes {{ days }} días desde la entrega para pedir una devolución. Si el producto llega dañado o no es el que pediste, te devolvemos el dinero completo. Escríbenos desde la página de contacto con tu número de pedido.</p>"
+  },
+  "cart": {
+    "title": "Tu carrito",
+    "added": "Añadido al carrito",
+    "keep_shopping": "Seguir comprando",
+    "view_cart": "Ver carrito",
+    "remove": "Quitar",
+    "summary": "Resumen del pedido",
+    "subtotal": "Subtotal",
+    "taxes_note": "Impuestos incluidos. Envío y descuentos se calculan en el checkout.",
+    "note": "Nota para el pedido",
+    "checkout": "Pagar pedido",
+    "empty": "Tu carrito está vacío.",
+    "continue": "Ver productos",
+    "free_ship_remaining": "Te faltan {{ amount }} para el envío gratis",
+    "free_ship_done": "Tu pedido tiene envío gratis",
+    "free_ship_label": "Progreso hacia el envío gratis"
+  },
+  "search": {
+    "title": "Buscar en la tienda",
+    "results_count": { "one": "{{ count }} resultado para «{{ terms }}»", "other": "{{ count }} resultados para «{{ terms }}»" }
+  },
+  "newsletter": {
+    "email": "Tu correo",
+    "success": "Listo. Revisa tu correo para ver tu código."
+  },
+  "tracking": {
+    "label": "Número de seguimiento",
+    "placeholder": "Por ejemplo LP00123456789",
+    "button": "Rastrear paquete",
+    "error": "Escribe el número completo, como aparece en el correo de envío.",
+    "note": "El rastreo se abre en 17TRACK en una pestaña nueva. Puede tardar 2 a 5 días en mostrar movimiento después de recibir el número."
+  },
+  "contact": {
+    "name": "Nombre",
+    "email": "Correo",
+    "order": "Número de pedido (opcional)",
+    "message": "Mensaje",
+    "send": "Enviar mensaje",
+    "success": "Recibimos tu mensaje. Te respondemos por correo."
+  },
+  "errors": {
+    "not_found_title": "Esta página no existe",
+    "not_found_text": "Puede que el enlace esté roto o que el producto ya no esté en la tienda."
+  },
+  "password": {
+    "title": "La tienda abre pronto",
+    "label": "Contraseña",
+    "enter": "Entrar a la tienda"
+  },
+  "gift_card": {
+    "title": "Tarjeta de regalo",
+    "balance": "Saldo disponible: {{ balance }}"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "type": "header",
+  "name": "Grupo de encabezado",
+  "sections": {
+    "header": { "type": "header", "settings": { "menu": "main-menu", "logo_width": 140, "announcement": "Envío gratis desde $39 y seguimiento en cada pedido", "announcement_link": "/pages/envios" } }
+  },
+  "order": ["header"]
+}

@@ -1,0 +1,14 @@
+<article class="section section--tight">
+  <div class="page-narrow">
+    <p class="muted small">{{ article.published_at | time_tag: format: 'date' }}</p>
+    <h1>{{ article.title | escape }}</h1>
+    {%- if article.image -%}
+      <div style="border-radius:var(--r-l);overflow:hidden;margin-bottom:32px">{{ article.image | image_url: width: 1600 | image_tag: alt: article.image.alt | default: '' }}</div>
+    {%- endif -%}
+    <div class="rte">{{ article.content }}</div>
+  </div>
+</article>
+
+{% schema %}
+{ "name": "Artículo" }
+{% endschema %}

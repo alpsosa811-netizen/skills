@@ -1,0 +1,23 @@
+{% layout none %}
+<!doctype html>
+<html lang="{{ request.locale.iso_code }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>{{ 'gift_card.title' | t }} – {{ shop.name }}</title>
+  {{ 'hallazgo.css' | asset_url | stylesheet_tag }}
+  {{ content_for_header }}
+</head>
+<body>
+  <main class="section">
+    <div class="page-narrow" style="text-align:center">
+      <p class="header__logo" style="justify-content:center"><span class="logo-mark" aria-hidden="true"></span>{{ shop.name }}</p>
+      <h1>{{ gift_card.initial_value | money }}</h1>
+      {%- assign bal = gift_card.balance | money -%}
+      <p class="lead" style="margin-inline:auto">{{ 'gift_card.balance' | t: balance: bal }}</p>
+      <p class="track-card" style="font-size:24px;font-weight:600;letter-spacing:.04em">{{ gift_card.code | format_code }}</p>
+      <a class="btn" href="{{ shop.url }}" style="margin-top:24px">{{ 'cart.continue' | t }}</a>
+    </div>
+  </main>
+</body>
+</html>

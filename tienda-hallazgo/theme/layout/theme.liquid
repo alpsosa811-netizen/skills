@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="{{ request.locale.iso_code }}" class="no-js">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="theme-color" content="#0d2a1c">
+    <link rel="canonical" href="{{ canonical_url }}">
+    {%- if settings.favicon != blank -%}
+      <link rel="icon" type="image/png" href="{{ settings.favicon | image_url: width: 64, height: 64 }}">
+    {%- endif -%}
+
+    <title>
+      {{ page_title }}
+      {%- if current_tags %} | {{ current_tags | join: ', ' }}{% endif -%}
+      {%- if current_page != 1 %} | {{ 'general.page' | t: page: current_page }}{% endif -%}
+      {%- unless page_title contains shop.name %} | {{ shop.name }}{% endunless -%}
+    </title>
+    {%- if page_description -%}
+      <meta name="description" content="{{ page_description | escape }}">
+    {%- endif -%}
+
+    {% render 'meta-tags' %}
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..700&family=Figtree:wght@400..600&display=swap" rel="stylesheet">
+
+    {{ 'hallazgo.css' | asset_url | stylesheet_tag }}
+    <style>
+      :root {
+        --p-bg: {{ settings.color_bg }};
+        --p-ink: {{ settings.color_ink }};
+        --p-accent: {{ settings.color_accent }};
+        --p-action: {{ settings.color_ink }};
+        --p-inv-bg: {{ settings.color_ink }};
+      }
+    </style>
+
+    <script>
+      window.hallazgoMoneyFormat = {{ shop.money_format | json }};
+      window.hallazgoStrings = {
+        addToCart: {{ 'products.add_to_cart' | t | json }},
+        soldOut: {{ 'products.sold_out' | t | json }},
+        unavailable: {{ 'products.unavailable' | t | json }},
+        error: {{ 'general.error' | t | json }}
+      };
+    </script>
+    <script src="{{ 'hallazgo.js' | asset_url }}" defer></script>
+
+    {{ content_for_header }}
+  </head>
+
+  <body class="template-{{ template.name | handle }}">
+    <a class="skip-link" href="#main">{{ 'general.skip_to_content' | t }}</a>
+
+    {% sections 'header-group' %}
+
+    <main id="main" tabindex="-1">
+      {{ content_for_layout }}
+    </main>
+
+    {% sections 'footer-group' %}
+
+    <div class="toast" id="cart-toast" role="status" aria-live="polite" aria-hidden="true">
+      <div class="toast__item">
+        <img src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt="" width="64" height="64" hidden>
+        <div>
+          <strong>{{ 'cart.added' | t }}</strong>
+          <p class="small muted" data-toast-title style="margin:0"></p>
+        </div>
+      </div>
+      <div class="toast__actions">
+        <button type="button" class="btn btn--ghost" data-toast-close>{{ 'cart.keep_shopping' | t }}</button>
+        <a href="{{ routes.cart_url }}" class="btn">{{ 'cart.view_cart' | t }}</a>
+      </div>
+    </div>
+  </body>
+</html>

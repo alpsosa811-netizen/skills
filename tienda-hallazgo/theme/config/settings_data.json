@@ -1,0 +1,15 @@
+{
+  "current": "Default",
+  "presets": {
+    "Default": {
+      "color_bg": "#f7f7f7",
+      "color_ink": "#0d2a1c",
+      "color_accent": "#f6e016",
+      "ship_min_days": 7,
+      "ship_max_days": 15,
+      "return_days": 30,
+      "free_shipping_threshold": 39,
+      "card_second_image": true
+    }
+  }
+}

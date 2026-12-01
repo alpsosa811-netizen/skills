@@ -1,0 +1,185 @@
+{%- assign current_variant = product.selected_or_first_available_variant -%}
+<section class="section section--tight" data-product>
+  <script type="application/json" data-product-json>{{ product | json }}</script>
+  <div class="wrap product">
+
+    <div class="gallery">
+      <div class="gallery__main">
+        {%- assign first = current_variant.featured_media | default: product.featured_media -%}
+        {%- if first -%}
+          {{ first | image_url: width: 1600 | image_tag:
+            data-gallery-main: '', loading: 'eager', fetchpriority: 'high',
+            widths: '600, 900, 1200, 1600', sizes: '(min-width: 1024px) 55vw, 100vw',
+            alt: first.alt | default: product.title }}
+        {%- else -%}
+          {{ 'product-1' | placeholder_svg_tag: 'placeholder-svg' }}
+        {%- endif -%}
+      </div>
+      {%- if product.media.size > 1 -%}
+        <ul class="gallery__thumbs" role="list">
+          {%- for media in product.media -%}
+            {%- if media.media_type == 'image' -%}
+              <li>
+                <button type="button" data-thumb data-media-id="{{ media.id }}"
+                  data-src="{{ media | image_url: width: 1600 }}" data-alt="{{ media.alt | default: product.title | escape }}"
+                  aria-current="{% if media.id == first.id %}true{% else %}false{% endif %}">
+                  {{ media | image_url: width: 160 | image_tag: loading: 'lazy', alt: '' }}
+                  <span class="visually-hidden">{{ 'products.show_image' | t: n: forloop.index }}</span>
+                </button>
+              </li>
+            {%- endif -%}
+          {%- endfor -%}
+        </ul>
+      {%- endif -%}
+    </div>
+
+    <div class="product__info">
+      {%- for block in section.blocks -%}
+        {%- case block.type -%}
+          {%- when 'title' -%}
+            <h1 {{ block.shopify_attributes }}>{{ product.title | escape }}</h1>
+
+          {%- when 'price' -%}
+            <div class="product__price" {{ block.shopify_attributes }}>
+              {% render 'price', target: current_variant, show_save: true, attr: 'data-price' %}
+              <p class="small muted" style="margin:6px 0 0">{{ 'products.taxes_included' | t }}</p>
+            </div>
+
+          {%- when 'stock' -%}
+            {%- if current_variant.available -%}
+              <p class="stock-note" style="margin:0" {{ block.shopify_attributes }}>{{ block.settings.text | escape }}</p>
+            {%- endif -%}
+
+          {%- when 'buy' -%}
+            <div {{ block.shopify_attributes }}>
+              {%- form 'product', product, data-ajax-cart: '', novalidate: 'novalidate' -%}
+                <input type="hidden" name="id" value="{{ current_variant.id }}">
+                {%- unless product.has_only_default_variant -%}
+                  <div style="display:grid;gap:18px;margin-bottom:20px">
+                    {%- for option in product.options_with_values -%}
+                      <fieldset class="variant-group" data-option-index="{{ forloop.index0 }}">
+                        <legend>{{ option.name | escape }}</legend>
+                        <div class="variant-group__options">
+                          {%- for value in option.values -%}
+                            <label class="variant-pill">
+                              <input type="radio" name="option-{{ forloop.parentloop.index0 }}" value="{{ value | escape }}"{% if option.selected_value == value %} checked{% endif %}>
+                              <span>{{ value | escape }}</span>
+                            </label>
+                          {%- endfor -%}
+                        </div>
+                      </fieldset>
+                    {%- endfor -%}
+                  </div>
+                {%- endunless -%}
+
+                <div class="buy-row">
+                  <div class="qty">
+                    <button type="button" data-qty="-1"><span aria-hidden="true">−</span><span class="visually-hidden">{{ 'products.qty_minus' | t }}</span></button>
+                    <label for="qty-{{ section.id }}" class="visually-hidden">{{ 'products.quantity' | t }}</label>
+                    <input id="qty-{{ section.id }}" type="number" name="quantity" value="1" min="1" inputmode="numeric">
+                    <button type="button" data-qty="1"><span aria-hidden="true">+</span><span class="visually-hidden">{{ 'products.qty_plus' | t }}</span></button>
+                  </div>
+                  <button type="submit" class="btn btn--block" data-add-button{% unless current_variant.available %} disabled{% endunless %}>
+                    {%- if current_variant.available -%}{{ 'products.add_to_cart' | t }}{%- else -%}{{ 'products.sold_out' | t }}{%- endif -%}
+                  </button>
+                </div>
+                <p class="form-msg form-msg--error" data-form-error role="alert" hidden></p>
+                {%- if block.settings.show_dynamic_checkout -%}
+                  <div style="margin-top:10px">{{ form | payment_button }}</div>
+                {%- endif -%}
+              {%- endform -%}
+            </div>
+
+          {%- when 'delivery' -%}
+            <div {{ block.shopify_attributes }}>{% render 'delivery-estimate' %}</div>
+
+          {%- when 'trust' -%}
+            <ul class="trust-row" role="list" {{ block.shopify_attributes }}>
+              <li>{% render 'icon', name: 'lock' %}{{ 'products.trust_secure' | t }}</li>
+              <li>{% render 'icon', name: 'return' %}{{ 'products.trust_returns' | t: days: settings.return_days }}</li>
+              <li>{% render 'icon', name: 'truck' %}{{ 'products.trust_tracking' | t }}</li>
+            </ul>
+
+          {%- when 'description' -%}
+            <div class="accordion" {{ block.shopify_attributes }}>
+              {%- if product.description != blank -%}
+                <details open>
+                  <summary>{{ 'products.description' | t }}</summary>
+                  <div class="rte">{{ product.description }}</div>
+                </details>
+              {%- endif -%}
+              <details>
+                <summary>{{ 'products.shipping_heading' | t }}</summary>
+                <div class="rte">{{ 'products.shipping_text' | t: min: settings.ship_min_days, max: settings.ship_max_days }}</div>
+              </details>
+              <details>
+                <summary>{{ 'products.returns_heading' | t }}</summary>
+                <div class="rte">{{ 'products.returns_text' | t: days: settings.return_days }}</div>
+              </details>
+            </div>
+
+          {%- when 'text' -%}
+            <div class="rte" {{ block.shopify_attributes }}>{{ block.settings.text }}</div>
+
+          {%- when '@app' -%}
+            {% render block %}
+        {%- endcase -%}
+      {%- endfor -%}
+    </div>
+  </div>
+
+  <div class="sticky-atc" aria-hidden="false">
+    <div style="min-width:0">
+      <p class="sticky-atc__title" style="margin:0">{{ product.title | escape }}</p>
+      <p class="small" style="margin:0;font-weight:600" data-sticky-price>{{ current_variant.price | money }}</p>
+    </div>
+    <button type="button" class="btn" data-sticky-add{% unless current_variant.available %} disabled{% endunless %}>{{ 'products.add_to_cart' | t }}</button>
+  </div>
+</section>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org/",
+  "@type": "Product",
+  "name": {{ product.title | json }},
+  "url": {{ request.origin | append: product.url | json }},
+  {%- if product.featured_media -%}"image": [{{ product.featured_media | image_url: width: 1200 | prepend: 'https:' | json }}],{%- endif -%}
+  "description": {{ product.description | strip_html | truncate: 500 | json }},
+  {%- if current_variant.sku != blank -%}"sku": {{ current_variant.sku | json }},{%- endif -%}
+  "brand": { "@type": "Brand", "name": {{ product.vendor | default: shop.name | json }} },
+  "offers": [
+    {%- for variant in product.variants -%}
+      {
+        "@type": "Offer",
+        "availability": "http://schema.org/{% if variant.available %}InStock{% else %}OutOfStock{% endif %}",
+        "price": {{ variant.price | divided_by: 100.00 | json }},
+        "priceCurrency": {{ cart.currency.iso_code | json }},
+        "url": {{ request.origin | append: variant.url | json }}
+      }{% unless forloop.last %},{% endunless %}
+    {%- endfor -%}
+  ]
+}
+</script>
+
+{% schema %}
+{
+  "name": "Ficha de producto",
+  "blocks": [
+    { "type": "@app" },
+    { "type": "title", "name": "Título", "limit": 1 },
+    { "type": "price", "name": "Precio", "limit": 1 },
+    { "type": "stock", "name": "Aviso de stock", "limit": 1, "settings": [
+      { "type": "text", "id": "text", "label": "Texto", "default": "En stock, sale en 1 a 3 días hábiles" }
+    ] },
+    { "type": "buy", "name": "Variantes y compra", "limit": 1, "settings": [
+      { "type": "checkbox", "id": "show_dynamic_checkout", "label": "Mostrar botón de pago rápido", "default": true }
+    ] },
+    { "type": "delivery", "name": "Fecha estimada de entrega", "limit": 1 },
+    { "type": "trust", "name": "Íconos de confianza", "limit": 1 },
+    { "type": "description", "name": "Descripción y políticas", "limit": 1 },
+    { "type": "text", "name": "Texto libre", "settings": [
+      { "type": "richtext", "id": "text", "label": "Texto" }
+    ] }
+  ]
+}
+{% endschema %}

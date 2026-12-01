@@ -1,0 +1,29 @@
+{%- comment -%} Uso: {% render 'price', target: product %} o target: variant {%- endcomment -%}
+{%- liquid
+  assign price = target.price
+  assign compare = target.compare_at_price
+  if target.variants
+    assign price = target.price_min
+    assign compare = target.compare_at_price_min
+    if target.selected_or_first_available_variant
+      assign price = target.selected_or_first_available_variant.price
+      assign compare = target.selected_or_first_available_variant.compare_at_price
+    endif
+  endif
+  assign on_sale = false
+  if compare > price
+    assign on_sale = true
+  endif
+-%}
+<span class="price{% if on_sale %} price--sale{% endif %}"{% if attr %} {{ attr }}{% endif %}>
+  {%- if show_from and target.price_varies -%}<span class="visually-hidden">{{ 'products.from' | t }}</span>{%- endif -%}
+  <span class="price__current">{{ price | money }}</span>
+  {%- if on_sale -%}
+    <span class="visually-hidden">{{ 'products.regular_price' | t }}</span>
+    <s>{{ compare | money }}</s>
+    {%- if show_save -%}
+      {%- assign pct = compare | minus: price | times: 100 | divided_by: compare -%}
+      <span class="price__save">-{{ pct }}%</span>
+    {%- endif -%}
+  {%- endif -%}
+</span>

@@ -1,0 +1,8 @@
+{%- comment -%} Fecha estimada de entrega en días hábiles; se calcula en el navegador. {%- endcomment -%}
+<div class="delivery" data-delivery data-min="{{ settings.ship_min_days }}" data-max="{{ settings.ship_max_days }}">
+  {% render 'icon', name: 'truck' %}
+  <div>
+    <p><strong>{{ 'products.delivery_title' | t }}</strong> <span data-delivery-dates>{{ 'products.delivery_days' | t: min: settings.ship_min_days, max: settings.ship_max_days }}</span></p>
+    <p class="small muted">{{ 'products.delivery_note' | t }}</p>
+  </div>
+</div>

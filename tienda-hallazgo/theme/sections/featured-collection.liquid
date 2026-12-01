@@ -1,0 +1,44 @@
+{%- assign c = section.settings.collection -%}
+<section class="section{% if section.settings.full_screen %} screen{% endif %}{% if section.settings.surface %} section--surface{% endif %}" aria-labelledby="fc-h-{{ section.id }}">
+  <div class="wrap">
+    <div class="section__head">
+      <h2 id="fc-h-{{ section.id }}">{{ section.settings.heading | escape }}</h2>
+      {%- if c != blank -%}<a href="{{ c.url }}" class="link">{{ 'collections.see_collection' | t: title: c.title }}</a>{%- endif -%}
+    </div>
+    <ul class="product-grid{% if section.settings.columns == '3' %} product-grid--3{% endif %}" role="list">
+      {%- if c != blank and c.products_count > 0 -%}
+        {%- for product in c.products limit: section.settings.limit -%}
+          <li>{% render 'product-card', product: product %}</li>
+        {%- endfor -%}
+      {%- else -%}
+        {%- for i in (1..section.settings.limit) -%}
+          {%- capture ph -%}product-{{ i | modulo: 6 | plus: 1 }}{%- endcapture -%}
+          <li>
+            <article class="card">
+              <div class="card__media">{{ ph | placeholder_svg_tag: 'placeholder-svg' }}</div>
+              <div>
+                <h3 class="card__title">{{ 'onboarding.product_title' | t }}</h3>
+                <span class="price">{{ 1999 | money }}</span>
+              </div>
+            </article>
+          </li>
+        {%- endfor -%}
+      {%- endif -%}
+    </ul>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Colección destacada",
+  "settings": [
+    { "type": "checkbox", "id": "full_screen", "label": "Ocupar una pantalla completa", "default": true },
+    { "type": "text", "id": "heading", "label": "Título", "default": "Los más vendidos esta semana" },
+    { "type": "collection", "id": "collection", "label": "Colección" },
+    { "type": "range", "id": "limit", "label": "Productos", "min": 3, "max": 12, "step": 1, "default": 8 },
+    { "type": "select", "id": "columns", "label": "Columnas", "options": [{ "value": "3", "label": "3" }, { "value": "4", "label": "4" }], "default": "4" },
+    { "type": "checkbox", "id": "surface", "label": "Fondo gris", "default": false }
+  ],
+  "presets": [{ "name": "Colección destacada" }]
+}
+{% endschema %}

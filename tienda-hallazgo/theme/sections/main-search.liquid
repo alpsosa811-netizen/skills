@@ -1,0 +1,28 @@
+<section class="section section--tight">
+  <div class="wrap">
+    <h1 style="font-size:clamp(40px,5vw,64px)">{{ 'search.title' | t }}</h1>
+    <form action="{{ routes.search_url }}" method="get" role="search" class="search-form" style="max-width:640px;margin-bottom:32px">
+      <label for="search-page-q" class="visually-hidden">{{ 'header.search' | t }}</label>
+      <input id="search-page-q" class="input" type="search" name="q" value="{{ search.terms | escape }}" placeholder="{{ 'header.search_placeholder' | t }}">
+      <input type="hidden" name="type" value="product">
+      <button class="btn" type="submit">{{ 'header.search_button' | t }}</button>
+    </form>
+    {%- if search.performed -%}
+      {%- paginate search.results by 24 -%}
+        <p class="muted">{{ 'search.results_count' | t: count: search.results_count, terms: search.terms }}</p>
+        {%- if search.results_count > 0 -%}
+          <ul class="product-grid" role="list">
+            {%- for item in search.results -%}
+              {%- if item.object_type == 'product' -%}<li>{% render 'product-card', product: item %}</li>{%- endif -%}
+            {%- endfor -%}
+          </ul>
+        {%- endif -%}
+        {%- if paginate.pages > 1 -%}<nav aria-label="{{ 'general.pagination' | t }}">{{ paginate | default_pagination }}</nav>{%- endif -%}
+      {%- endpaginate -%}
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{ "name": "Búsqueda" }
+{% endschema %}

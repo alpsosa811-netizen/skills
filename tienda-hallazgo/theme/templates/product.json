@@ -1,0 +1,19 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-product",
+      "blocks": {
+        "title": { "type": "title" },
+        "price": { "type": "price" },
+        "stock": { "type": "stock", "settings": { "text": "En stock, sale en 1 a 3 días hábiles" } },
+        "buy": { "type": "buy", "settings": { "show_dynamic_checkout": true } },
+        "delivery": { "type": "delivery" },
+        "trust": { "type": "trust" },
+        "description": { "type": "description" }
+      },
+      "block_order": ["title", "price", "stock", "buy", "delivery", "trust", "description"]
+    },
+    "related": { "type": "related-products", "settings": {} }
+  },
+  "order": ["main", "related"]
+}

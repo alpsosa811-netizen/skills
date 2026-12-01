@@ -1,0 +1,79 @@
+{%- assign menu = section.settings.menu -%}
+<header class="header">
+  {%- if section.settings.announcement != blank -%}
+    <div class="announcement">
+      {%- if section.settings.announcement_link != blank -%}<a href="{{ section.settings.announcement_link }}" class="link">{{ section.settings.announcement | escape }}</a>{%- else -%}{{ section.settings.announcement | escape }}{%- endif -%}
+    </div>
+  {%- endif -%}
+  <div class="wrap header__inner">
+    <button type="button" class="icon-btn menu-toggle" data-menu-open aria-controls="mobile-menu" aria-expanded="false">
+      {% render 'icon', name: 'menu' %}<span class="visually-hidden">{{ 'header.menu' | t }}</span>
+    </button>
+
+    <nav class="header__nav" aria-label="{{ 'header.main_nav' | t }}">
+      <ul>
+        {%- for link in menu.links -%}
+          <li><a href="{{ link.url }}" class="link"{% if link.active %} aria-current="page"{% endif %}>{{ link.title | escape }}</a></li>
+        {%- endfor -%}
+      </ul>
+    </nav>
+
+    <a href="{{ routes.root_url }}" class="header__logo">
+      {%- if section.settings.logo != blank -%}
+        {{ section.settings.logo | image_url: width: 400 | image_tag: alt: shop.name, width: section.settings.logo_width, height: null, style: 'height:auto' }}
+      {%- else -%}
+        <span class="logo-mark" aria-hidden="true"></span>{{ shop.name }}
+      {%- endif -%}
+    </a>
+
+    <div class="header__actions">
+      <a href="{{ routes.search_url }}" class="icon-btn" data-search-toggle aria-controls="search-bar" aria-expanded="false">
+        {% render 'icon', name: 'search' %}<span class="visually-hidden">{{ 'header.search' | t }}</span>
+      </a>
+      {%- if shop.customer_accounts_enabled -%}
+        <a href="{{ routes.account_url }}" class="icon-btn">
+          {% render 'icon', name: 'account' %}<span class="visually-hidden">{{ 'header.account' | t }}</span>
+        </a>
+      {%- endif -%}
+      <a href="{{ routes.cart_url }}" class="icon-btn">
+        {% render 'icon', name: 'cart' %}<span class="visually-hidden">{{ 'header.cart' | t }}</span>
+        <span class="cart-count" data-cart-count{% if cart.item_count == 0 %} hidden{% endif %}>{{ cart.item_count }}</span>
+      </a>
+    </div>
+  </div>
+
+  <div class="search-bar" id="search-bar">
+    <form action="{{ routes.search_url }}" method="get" role="search" class="wrap search-form">
+      <label for="header-search" class="visually-hidden">{{ 'header.search' | t }}</label>
+      <input id="header-search" class="input" type="search" name="q" placeholder="{{ 'header.search_placeholder' | t }}" value="{{ search.terms | escape }}">
+      <input type="hidden" name="type" value="product">
+      <button class="btn" type="submit">{{ 'header.search_button' | t }}</button>
+    </form>
+  </div>
+</header>
+
+<div class="mobile-menu" id="mobile-menu" role="dialog" aria-modal="true" aria-label="{{ 'header.menu' | t }}">
+  <button type="button" class="icon-btn" data-menu-close>
+    {% render 'icon', name: 'close' %}<span class="visually-hidden">{{ 'header.close_menu' | t }}</span>
+  </button>
+  <ul>
+    {%- for link in menu.links -%}
+      <li><a href="{{ link.url }}">{{ link.title | escape }}</a></li>
+    {%- endfor -%}
+    <li><a href="{{ routes.cart_url }}">{{ 'header.cart' | t }}</a></li>
+  </ul>
+</div>
+
+{% schema %}
+{
+  "name": "Encabezado",
+  "class": "section-header",
+  "settings": [
+    { "type": "text", "id": "announcement", "label": "Barra de anuncio", "default": "Envío gratis desde $39 y seguimiento en cada pedido" },
+    { "type": "url", "id": "announcement_link", "label": "Enlace de la barra de anuncio" },
+    { "type": "image_picker", "id": "logo", "label": "Logo" },
+    { "type": "range", "id": "logo_width", "label": "Ancho del logo", "min": 60, "max": 240, "step": 10, "unit": "px", "default": 140 },
+    { "type": "link_list", "id": "menu", "label": "Menú", "default": "main-menu" }
+  ]
+}
+{% endschema %}

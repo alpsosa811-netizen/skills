@@ -1,0 +1,27 @@
+<section class="section section--tight">
+  <div class="wrap">
+    <h1 style="font-size:clamp(40px,5vw,64px)">{{ blog.title | escape }}</h1>
+    {%- paginate blog.articles by 12 -%}
+      <ul class="product-grid product-grid--3" role="list">
+        {%- for article in blog.articles -%}
+          <li>
+            <article class="card">
+              <div class="card__media" style="aspect-ratio:4/3">
+                {%- if article.image -%}{{ article.image | image_url: width: 900 | image_tag: loading: 'lazy', alt: article.image.alt | default: '' }}{%- else -%}{{ 'image' | placeholder_svg_tag: 'placeholder-svg' }}{%- endif -%}
+              </div>
+              <div>
+                <h2 class="card__title" style="font-size:20px"><a href="{{ article.url }}">{{ article.title | escape }}</a></h2>
+                <p class="small muted">{{ article.published_at | time_tag: format: 'date' }}</p>
+              </div>
+            </article>
+          </li>
+        {%- endfor -%}
+      </ul>
+      {%- if paginate.pages > 1 -%}<nav aria-label="{{ 'general.pagination' | t }}">{{ paginate | default_pagination }}</nav>{%- endif -%}
+    {%- endpaginate -%}
+  </div>
+</section>
+
+{% schema %}
+{ "name": "Blog" }
+{% endschema %}

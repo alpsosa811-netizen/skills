@@ -1,0 +1,16 @@
+{
+  "sections": {
+    "main": { "type": "main-page" },
+    "faq": {
+      "type": "faq",
+      "blocks": {
+        "q1": { "type": "question", "settings": { "question": "¿Cuánto tarda mi pedido?", "answer": "<p>Entre 7 y 15 días hábiles según tu ciudad.</p>" } },
+        "q2": { "type": "question", "settings": { "question": "¿Cómo sigo mi paquete?", "answer": "<p>Con el número de seguimiento que te enviamos por correo, en la página Rastrear pedido.</p>" } },
+        "q3": { "type": "question", "settings": { "question": "¿Puedo devolver un producto?", "answer": "<p>Sí, tienes 30 días desde que lo recibes.</p>" } }
+      },
+      "block_order": ["q1", "q2", "q3"],
+      "settings": { "dark": false }
+    }
+  },
+  "order": ["main", "faq"]
+}

@@ -1,0 +1,17 @@
+<section class="section section--tight">
+  <div class="page-narrow">
+    {%- if section.settings.heading != blank -%}<h2>{{ section.settings.heading | escape }}</h2>{%- endif -%}
+    <div class="rte">{{ section.settings.text }}</div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Texto",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Título", "default": "Sobre la tienda" },
+    { "type": "richtext", "id": "text", "label": "Texto", "default": "<p>Escribe aquí quién eres y qué vendes.</p>" }
+  ],
+  "presets": [{ "name": "Texto" }]
+}
+{% endschema %}

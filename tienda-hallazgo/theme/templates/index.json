@@ -1,0 +1,53 @@
+{
+  "sections": {
+    "hero": { "type": "hero", "settings": {} },
+    "categories": {
+      "type": "collection-list",
+      "blocks": {
+        "c1": { "type": "collection", "settings": { "title": "Cocina" } },
+        "c2": { "type": "collection", "settings": { "title": "Hogar y orden" } },
+        "c3": { "type": "collection", "settings": { "title": "Escritorio" } },
+        "c4": { "type": "collection", "settings": { "title": "Viaje" } }
+      },
+      "block_order": ["c1", "c2", "c3", "c4"],
+      "settings": {}
+    },
+    "bestsellers": { "type": "featured-collection", "settings": { "limit": 8 } },
+    "promises": {
+      "type": "promise-band",
+      "blocks": {
+        "p1": { "type": "promise", "settings": { "icon": "truck", "title": "Envío con seguimiento", "text": "Recibes el número de seguimiento por correo cuando sale tu pedido." } },
+        "p2": { "type": "promise", "settings": { "icon": "pin", "title": "Entrega en 7 a 15 días hábiles", "text": "Cada ficha de producto muestra la fecha estimada antes de pagar." } },
+        "p3": { "type": "promise", "settings": { "icon": "return", "title": "30 días para devolver", "text": "Si llega dañado o no es lo que pediste, te devolvemos el dinero." } },
+        "p4": { "type": "promise", "settings": { "icon": "lock", "title": "Pago cifrado", "text": "Pagas en el checkout de Shopify con tarjeta, PayPal u otros métodos." } }
+      },
+      "block_order": ["p1", "p2", "p3", "p4"],
+      "settings": {}
+    },
+    "new": { "type": "featured-collection", "settings": { "heading": "Recién llegados a la tienda", "limit": 4, "surface": false } },
+    "how": {
+      "type": "image-with-text",
+      "blocks": {
+        "s1": { "type": "step", "settings": { "title": "Pagas tu pedido", "text": "Recibes la confirmación por correo al momento." } },
+        "s2": { "type": "step", "settings": { "title": "Lo preparamos en 1 a 3 días", "text": "El proveedor empaca y entrega el paquete a la paquetería." } },
+        "s3": { "type": "step", "settings": { "title": "Lo sigues hasta tu puerta", "text": "Te enviamos el número de seguimiento para verlo en cada etapa." } }
+      },
+      "block_order": ["s1", "s2", "s3"],
+      "settings": { "button_link": "/pages/rastrear-pedido" }
+    },
+    "faq": {
+      "type": "faq",
+      "blocks": {
+        "q1": { "type": "question", "settings": { "question": "¿Cuánto tarda mi pedido?", "answer": "<p>Entre 7 y 15 días hábiles según tu ciudad. La ficha de cada producto muestra la fecha estimada antes de pagar.</p>" } },
+        "q2": { "type": "question", "settings": { "question": "¿Cómo sigo mi paquete?", "answer": "<p>Cuando sale tu pedido te enviamos un correo con el número de seguimiento. También puedes usarlo en la página Rastrear pedido.</p>" } },
+        "q3": { "type": "question", "settings": { "question": "¿Puedo devolver un producto?", "answer": "<p>Sí, tienes 30 días desde que lo recibes. Escríbenos con tu número de pedido y una foto del producto.</p>" } },
+        "q4": { "type": "question", "settings": { "question": "¿Qué métodos de pago aceptan?", "answer": "<p>Tarjeta de crédito y débito, PayPal y los métodos que veas en el checkout. El pago se procesa en el checkout cifrado de Shopify.</p>" } },
+        "q5": { "type": "question", "settings": { "question": "¿Mi pedido puede llegar en varios paquetes?", "answer": "<p>Sí. Si compras productos de categorías distintas pueden salir de almacenes distintos y llegar por separado.</p>" } }
+      },
+      "block_order": ["q1", "q2", "q3", "q4", "q5"],
+      "settings": { "button_link": "/pages/contacto" }
+    },
+    "newsletter": { "type": "newsletter", "settings": {} }
+  },
+  "order": ["hero", "categories", "bestsellers", "promises", "new", "how", "faq", "newsletter"]
+}

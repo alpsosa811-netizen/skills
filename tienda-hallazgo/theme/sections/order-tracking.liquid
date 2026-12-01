@@ -1,0 +1,29 @@
+<section class="section section--tight">
+  <div class="page-narrow">
+    <h1>{{ section.settings.heading | escape }}</h1>
+    <p class="lead">{{ section.settings.text | escape }}</p>
+    <div class="track-card">
+      <form data-track data-provider="{{ section.settings.provider_url }}" novalidate>
+        <div class="field">
+          <label for="track-num">{{ 'tracking.label' | t }}</label>
+          <input id="track-num" class="input" type="text" name="tracking" autocomplete="off" aria-describedby="track-err" placeholder="{{ 'tracking.placeholder' | t }}">
+          <p id="track-err" class="form-msg form-msg--error" data-form-error hidden>{{ 'tracking.error' | t }}</p>
+        </div>
+        <button class="btn" type="submit">{{ 'tracking.button' | t }}</button>
+      </form>
+      <p class="small muted" style="margin:16px 0 0">{{ 'tracking.note' | t }}</p>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Rastrear pedido",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Título", "default": "Rastrear pedido" },
+    { "type": "textarea", "id": "text", "label": "Texto", "default": "Escribe el número de seguimiento que te enviamos por correo cuando salió tu pedido." },
+    { "type": "text", "id": "provider_url", "label": "URL del rastreador", "info": "Se añade el número al final. 17TRACK funciona con casi todas las paqueterías de AliExpress.", "default": "https://t.17track.net/es#nums=" }
+  ],
+  "presets": [{ "name": "Rastrear pedido" }]
+}
+{% endschema %}

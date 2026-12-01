@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="es" data-type="product" data-radius="soft" data-buttons="pill">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Hallazgo, tienda de cocina, hogar y viaje</title>
+  <meta name="description" content="Tienda online de artículos para cocina, hogar, escritorio y viaje. Envío gratis desde $39 y número de seguimiento en cada pedido.">
+  <meta name="page-type" content="product">
+  <meta name="site-kind" content="other">
+  <meta name="theme-color" content="#0d2a1c">
+  <meta property="og:title" content="Hallazgo, tienda de cocina, hogar y viaje">
+  <meta property="og:description" content="Cocina, hogar, escritorio y viaje. Envío gratis desde $39.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="img/hero.webp">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='12' fill='%23f6e016' stroke='%230d2a1c' stroke-width='7'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..700&family=Figtree:wght@400..600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/hallazgo.css">
+  <script src="assets/hallazgo.js" defer></script>
+</head>
+<body>
+<!-- deal: hero product (stage, photo) · palette offwhite-bottle-yellow (off-white ground for the goods, bottle-green ink, yellow for offers and the promise band) · type bricolage · nav-split · footer-columns · close-word · rhythm brand-band · buttons pill · mark ring · moment: hero entrance (photo-chapters needs real photographs: left to the client) -->
+<a class="skip-link" href="#main">Saltar al contenido</a>
+
+<header class="header">
+  <div class="announcement"><a href="#envios" class="link">Envío gratis desde $39 y seguimiento en cada pedido</a></div>
+  <div class="wrap header__inner">
+    <button type="button" class="icon-btn menu-toggle" data-menu-open aria-controls="mobile-menu" aria-expanded="false">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span class="visually-hidden">Menú</span>
+    </button>
+    <nav class="header__nav" aria-label="Navegación principal">
+      <ul>
+        <li><a href="#categorias" class="link">Categorías</a></li>
+        <li><a href="#mas-vendidos" class="link">Más vendidos</a></li>
+        <li><a href="#envios" class="link">Envíos</a></li>
+        <li><a href="#preguntas" class="link">Ayuda</a></li>
+      </ul>
+    </nav>
+    <a href="index.html" class="header__logo"><span class="logo-mark" aria-hidden="true"></span>Hallazgo</a>
+    <div class="header__actions">
+      <a href="#search-bar" class="icon-btn" data-search-toggle aria-controls="search-bar" aria-expanded="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg><span class="visually-hidden">Buscar</span>
+      </a>
+      <a href="producto.html" class="icon-btn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7h14l-1.2 11.1a2 2 0 0 1-2 1.9H8.2a2 2 0 0 1-2-1.9L5 7Z"/><path d="M9 7V6a3 3 0 0 1 6 0v1"/></svg><span class="visually-hidden">Carrito</span>
+        <span class="cart-count" data-cart-count hidden>0</span>
+      </a>
+    </div>
+  </div>
+  <div class="search-bar" id="search-bar">
+    <form action="#mas-vendidos" method="get" role="search" class="wrap search-form">
+      <label for="header-search" class="visually-hidden">Buscar</label>
+      <input id="header-search" class="input" type="search" name="q" placeholder="Buscar productos">
+      <button class="btn" type="submit">Buscar</button>
+    </form>
+  </div>
+</header>
+
+<div class="mobile-menu" id="mobile-menu" role="dialog" aria-modal="true" aria-label="Menú">
+  <button type="button" class="icon-btn" data-menu-close>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg><span class="visually-hidden">Cerrar menú</span>
+  </button>
+  <ul>
+    <li><a href="#categorias">Categorías</a></li>
+    <li><a href="#mas-vendidos">Más vendidos</a></li>
+    <li><a href="#envios">Envíos</a></li>
+    <li><a href="#preguntas">Ayuda</a></li>
+  </ul>
+</div>
+
+<main id="main" tabindex="-1">
+
+  <section class="hero screen" aria-labelledby="hero-h">
+    <div class="wrap" data-enter>
+      <div class="hero__head">
+        <h1 id="hero-h">Tienda de cocina, hogar y viaje</h1>
+        <div class="hero__side">
+          <p class="lead">Envío gratis desde $39 y número de seguimiento en cada pedido.</p>
+          <div class="hero__actions">
+            <a href="#mas-vendidos" class="btn">Comprar ahora</a>
+            <a href="#categorias" class="btn btn--ghost">Ver categorías</a>
+          </div>
+        </div>
+      </div>
+      <div class="hero__media">
+        <picture><source media="(max-width: 719px)" srcset="img/hero-movil.webp"><img src="img/hero.webp" alt="Lámpara, cuencos, botella térmica, taza, maceta, vaso de viaje y molinillo sobre fondo claro" width="2400" height="1050" fetchpriority="high" data-source="stand-in" data-subject="productos de la tienda"></picture>
+        <span class="hero__badge">Envío gratis desde $39</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="section screen" id="categorias" aria-labelledby="cl-h">
+    <div class="wrap">
+      <div class="section__head">
+        <h2 id="cl-h">Categorías de la tienda</h2>
+        <a href="#mas-vendidos" class="link">Ver los más vendidos</a>
+      </div>
+      <div class="cat-grid">
+        <a class="cat-card" href="#mas-vendidos"><div class="cat-card__media"><img src="img/cat-cocina.webp" alt="" width="960" height="1200" loading="lazy" data-source="stand-in" data-subject="cocina"></div><span class="cat-card__title">Cocina<span class="cat-card__count">3 productos</span></span></a>
+        <a class="cat-card" href="#mas-vendidos"><div class="cat-card__media"><img src="img/cat-hogar.webp" alt="" width="960" height="1200" loading="lazy" data-source="stand-in" data-subject="hogar"></div><span class="cat-card__title">Hogar y orden<span class="cat-card__count">2 productos</span></span></a>
+        <a class="cat-card" href="#mas-vendidos"><div class="cat-card__media"><img src="img/cat-escritorio.webp" alt="" width="960" height="1200" loading="lazy" data-source="stand-in" data-subject="escritorio"></div><span class="cat-card__title">Escritorio<span class="cat-card__count">1 producto</span></span></a>
+        <a class="cat-card" href="#mas-vendidos"><div class="cat-card__media"><img src="img/cat-viaje.webp" alt="" width="960" height="1200" loading="lazy" data-source="stand-in" data-subject="viaje"></div><span class="cat-card__title">Viaje<span class="cat-card__count">2 productos</span></span></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section screen" id="mas-vendidos" aria-labelledby="fc-h">
+    <div class="wrap">
+      <div class="section__head">
+        <h2 id="fc-h">Los más vendidos esta semana</h2>
+        <a href="producto.html" class="link">Ver la ficha de la taza</a>
+      </div>
+      <ul class="product-grid" role="list">
+        <li><article class="card"><div class="card__media"><img src="img/taza.webp" alt="Taza de cerámica verde salvia" width="1200" height="1200" loading="lazy" data-source="stand-in" data-subject="taza"><img src="img/taza-2.webp" alt="" width="1200" height="1200" loading="lazy" data-source="stand-in" data-subject="taza"></div><span class="card__badge">-25%</span><div><h3 class="card__title"><a href="producto.html">Taza de cerámica 350 ml</a></h3><div class="card__meta"><span class="price price--sale" data-assumed><span class="price__current">$14.90</span><s>$19.90</s></span></div></div></article></li>
+        <li><article class="card"><div class="card__media"><img src="img/botella.webp" alt="Botella térmica verde con tapa de acero" width="1200" height="1200" loading="lazy" data-source="stand-in" data-subject="botella"><img src="img/botella-2.webp" alt="" width="1200" height="1200" loading="lazy" data-source="stand-in" data-subject="botella"></div><div><h3 class="card__title"><a href="producto.html">Botella térmica de acero 750 ml</a></h3><div class="card__meta"><span class="price" data-assumed><span class="price__current">$22.90</span></span></div></div></article></li>
+        <li><article class="card"><div class="card__media"><img src="img/lampara.webp" alt="Lámpara de mesa con pantalla crema" width="1200" height="1200" loading="lazy" data-source="stand-in" data-subject="lámpara"><img src="img/lampara-2.webp" alt="" width="1200" height="1200" loading="lazy" data-source="stand-in" data-subject="lámpara"></div><span class="card__badge">-22%</span><div><h3 class="card__title"><a href="producto.html">Lámpara de mesa con regulador</a></h3><div class="card__meta"><span class="price price--sale" data-assumed><span class="price__current">$34.90</span><s>$44.90</s></span></div></div></article></li>
+        <li><article class="card"><div class="card__media"><img src="img/cuencos.webp" alt="Tres cuencos de cerámica apilados" width="1200" height="1200" loading="lazy" data-source="stand-in" data-subject="cuencos"><img src="img/cuencos-2.webp" alt="" width="1200" height="1200" loading="lazy" data-source="stand-in" data-subject="cuencos"></div><div><h3 class="card__title"><a href="producto.html">Juego de 3 cuencos de cerámica</a></h3><div class="card__meta"><span class="price" data-assumed><span class="price__current">$27.90</span></span></div></div></article></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="band section screen" id="envios" aria-labelledby="pb-h">
+    <div class="wrap band__grid">
+      <div>
+        <h2 id="pb-h">Envío, pago y devoluciones</h2>
+        <p style="max-width:34ch">Lo que pasa después de pagar, explicado antes de pagar.</p>
+      </div>
+      <ul class="promises" role="list">
+        <li class="promise"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h11v10H3zM14 9h4l3 3.5V16h-7"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17.5" cy="17.5" r="1.8"/></svg><h3>Envío con seguimiento</h3><p>Recibes el número de seguimiento por correo cuando sale tu pedido.</p></li>
+        <li class="promise"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11Z"/><circle cx="12" cy="10" r="2.4"/></svg><h3>Entrega en 7 a 15 días hábiles</h3><p>Cada ficha de producto muestra la fecha estimada antes de pagar.</p></li>
+        <li class="promise"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg><h3>30 días para devolver</h3><p>Si llega dañado o no es lo que pediste, te devolvemos el dinero.</p></li>
+        <li class="promise"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><rect x="5" y="10.5" width="14" height="9.5" rx="2"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></svg><h3>Pago cifrado</h3><p>Pagas en el checkout de Shopify con tarjeta, PayPal u otros métodos.</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section screen" aria-labelledby="new-h">
+    <div class="wrap">
+      <div class="section__head">
+        <h2 id="new-h">Recién llegados a la tienda</h2>
+        <a href="#categorias" class="link">Ver todas las categorías</a>
+      </div>
+      <ul class="product-grid" role="list">
+        <li><article class="card"><div class="card__media"><img src="img/maceta.webp" alt="Maceta de barro con plato y planta" width="1200" height="1200" loading="lazy" data-source="stand-in" data-subject="maceta"><img src="img/maceta-2.webp" alt="" width="1200" height="1200" loading="lazy" data-source="stand-in" data-subject="maceta"></div><div><h3 class="card__title"><a href="producto.html">Maceta de barro con plato</a></h3><div class="card__meta"><span class="price" data-assumed><span class="price__current">$16.90</span></span></div></div></article></li>
+        <li><article class="card"><div class="card__media"><img src="img/vela.webp" alt="Vela de soja en tarro de vidrio con tapa dorada" width="1200" height="1200" loading="lazy" data-source="stand-in" data-subject="vela"><img src="img/vela-2.webp" alt="" width="1200" height="1200" loading="lazy" data-source="stand-in" data-subject="vela"></div><div><h3 class="card__title"><a href="producto.html">Vela de soja en tarro de vidrio</a></h3><div class="card__meta"><span class="price" data-assumed><span class="price__current">$12.90</span></span></div></div></article></li>
+        <li><article class="card"><div class="card__media"><img src="img/molinillo.webp" alt="Dos molinillos de pimienta, nogal y crema" width="1200" height="1200" loading="lazy" data-source="stand-in" data-subject="molinillo"><img src="img/molinillo-2.webp" alt="" width="1200" height="1200" loading="lazy" data-source="stand-in" data-subject="molinillo"></div><div><h3 class="card__title"><a href="producto.html">Molinillo de pimienta de madera</a></h3><div class="card__meta"><span class="price" data-assumed><span class="price__current">$18.90</span></span></div></div></article></li>
+        <li><article class="card"><div class="card__media"><img src="img/vaso.webp" alt="Vaso de viaje amarillo con tapa blanca" width="1200" height="1200" loading="lazy" data-source="stand-in" data-subject="vaso"><img src="img/vaso-2.webp" alt="" width="1200" height="1200" loading="lazy" data-source="stand-in" data-subject="vaso"></div><span class="card__badge">-27%</span><div><h3 class="card__title"><a href="producto.html">Vaso de viaje con tapa 470 ml</a></h3><div class="card__meta"><span class="price price--sale" data-assumed><span class="price__current">$15.90</span><s>$21.90</s></span></div></div></article></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section screen" aria-labelledby="iwt-h">
+    <div class="wrap split">
+      <div class="split__media"><img src="img/paquete.webp" alt="Vela, taza terracota y cuencos listos para empacar" width="1200" height="1500" loading="lazy" data-source="stand-in" data-subject="pedido"></div>
+      <div class="split__text">
+        <h2 id="iwt-h">Cómo llega tu pedido</h2>
+        <p class="lead">Los proveedores despachan desde su almacén: precios bajos, entrega algo más lenta.</p>
+        <ol class="steps">
+          <li><span><strong>Pagas tu pedido</strong><span class="muted">Recibes la confirmación por correo al momento.</span></span></li>
+          <li><span><strong>Lo preparamos en 1 a 3 días</strong><span class="muted">El proveedor empaca y entrega el paquete a la paquetería.</span></span></li>
+          <li><span><strong>Lo sigues hasta tu puerta</strong><span class="muted">Te enviamos el número de seguimiento para verlo en cada etapa.</span></span></li>
+        </ol>
+        <a href="#preguntas" class="btn btn--ghost">Ver preguntas de envío</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section dark screen" id="preguntas" aria-labelledby="faq-h">
+    <div class="wrap faq">
+      <div>
+        <h2 id="faq-h">Preguntas sobre envíos y pedidos</h2>
+        <p class="lead">¿No está tu pregunta? Escríbenos y te respondemos por correo.</p>
+        <a href="#boletin" class="btn">Escribir a atención</a>
+      </div>
+      <div class="accordion">
+        <details open><summary>¿Cuánto tarda mi pedido?</summary><div class="rte"><p>Entre 7 y 15 días hábiles según tu ciudad. La ficha de cada producto muestra la fecha estimada antes de pagar.</p></div></details>
+        <details><summary>¿Cómo sigo mi paquete?</summary><div class="rte"><p>Cuando sale tu pedido te enviamos un correo con el número de seguimiento. También puedes usarlo en la página Rastrear pedido.</p></div></details>
+        <details><summary>¿Puedo devolver un producto?</summary><div class="rte"><p>Sí, tienes 30 días desde que lo recibes. Escríbenos con tu número de pedido y una foto del producto.</p></div></details>
+        <details><summary>¿Qué métodos de pago aceptan?</summary><div class="rte"><p>Tarjeta de crédito y débito, PayPal y los métodos que veas en el checkout de Shopify.</p></div></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="close-word screen" id="boletin" aria-labelledby="nl-h">
+    <div class="wrap">
+      <div class="close-word__grid">
+        <h2 id="nl-h">10% de descuento en tu primer pedido</h2>
+        <div>
+          <p class="lead">Suscríbete y te enviamos el código por correo. Un correo por semana con lo nuevo de la tienda.</p>
+          <label for="nl-email" class="field-label-inline">Tu correo</label>
+          <form class="newsletter-form" id="nl-form" novalidate>
+            <input id="nl-email" class="input" type="email" name="email" required autocomplete="email" placeholder="Tu correo" aria-describedby="nl-msg">
+            <button class="btn" type="submit">Recibir mi código</button>
+          </form>
+          <p class="form-msg" id="nl-msg" role="status"></p>
+        </div>
+      </div>
+      <p class="big-word" aria-hidden="true">Hallazgo</p>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer__grid">
+      <div class="footer__brand">
+        <a href="index.html" class="header__logo"><span class="logo-mark" aria-hidden="true"></span>Hallazgo</a>
+        <p class="footer__about" style="margin-top:16px">Artículos para casa, cocina, escritorio y viaje. Enviamos a todo el país con número de seguimiento.</p>
+        <p><a href="mailto:hola@hallazgo.example">Escribir a atención</a></p>
+      </div>
+      <nav aria-labelledby="f1"><h2 id="f1">Tienda</h2><ul><li><a href="#categorias">Categorías</a></li><li><a href="#mas-vendidos">Más vendidos</a></li><li><a href="producto.html">Ficha de producto</a></li></ul></nav>
+      <nav aria-labelledby="f2"><h2 id="f2">Ayuda</h2><ul><li><a href="#envios">Envíos</a></li><li><a href="#preguntas">Preguntas</a></li><li><a href="#boletin">Boletín</a></li></ul></nav>
+      <nav aria-labelledby="f3"><h2 id="f3">Políticas</h2><ul><li><a href="#envios">Devoluciones</a></li><li><a href="#envios">Pagos</a></li></ul></nav>
+    </div>
+    <div class="footer__bottom">
+      <p style="margin:0">© 2026 Hallazgo. Tema para Shopify.</p>
+      <p style="margin:0">Imágenes de producto: renders 3D de muestra.</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('nl-form').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var i = document.getElementById('nl-email'), m = document.getElementById('nl-msg');
+    if (!i.checkValidity()) { i.setAttribute('aria-invalid', 'true'); m.className = 'form-msg form-msg--error'; m.textContent = 'Escribe un correo válido, por ejemplo nombre@correo.com.'; i.focus(); return; }
+    i.removeAttribute('aria-invalid'); m.className = 'form-msg form-msg--ok';
+    m.textContent = 'Vista previa: en Shopify este formulario guarda el correo en tus clientes.';
+  });
+</script>
+</body>
+</html>
